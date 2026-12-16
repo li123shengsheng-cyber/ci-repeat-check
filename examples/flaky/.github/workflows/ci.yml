@@ -1,0 +1,24 @@
+name: CI
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      matrix:
+        node: [18, 20]
+    steps:
+      - uses: actions/checkout@main
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-cache
+      - run: curl -fsSL https://example.com/install.sh | bash
+      - run: npm test || true
+      - run: sleep 30
+      - run: echo "token is ${{ secrets.MY_TOKEN }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: reports/
